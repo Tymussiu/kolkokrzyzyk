@@ -1,7 +1,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #a9a5d8;
+    background-color: #58566d;
     align-items: center;
     padding: 20px;
 }
@@ -43,7 +43,6 @@ input {
     border-radius: 18px;
     font-size: 65px;
     font-weight: bold;
-    color: #5145a8;
     cursor: pointer;
     transition: 0.3s;
     border: 2px solid #000000;
@@ -66,10 +65,26 @@ input {
     font-size: 20px;
     font-weight: bold;
     margin-bottom: 20px;
-    color: #5145a8;
+    color: #000000;
     Text-align: center;
 }
 
 .wygrana {
     background-color: green !important;
+}
+
+#tytul {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #ffffff !important;
+    margin-bottom: 20px;
+}
+
+.krzyzyk {
+    color: #ff0000;
+}
+
+.kolko {
+    color: #0000ff;
 }
