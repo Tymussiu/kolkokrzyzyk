@@ -69,3 +69,7 @@ input {
     color: #5145a8;
     Text-align: center;
 }
+
+.wygrana {
+    background-color: green !important;
+}

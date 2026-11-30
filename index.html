@@ -21,6 +21,7 @@
             $('.gracze').hide();
             $('.container').show();
             $('#nazwaGracza').show();
+            $('#nowaRunda').show();
         }
 
         $('#nazwaGracza').text("Ruch gracza " + $('#graczX').val());
@@ -29,6 +30,7 @@
     let licznik = 0;
     let wynikX = 0;
     let wynikO = 0;
+    let remis = 0;
     let koniecGry = false;
 
     $('#wynikX').text(wynikX);
@@ -126,15 +128,44 @@
         }
         else if(licznik == 9){
             koniecGry = true;
-            alert('Remis');
+            alert('Remis!');
+            remis++;
         }
 
-        if(wynikX > 0 || wynikO > 0){
-            $('#wynikX').text(wynikX);
-            $('#wynikO').text(wynikO);
-            koniecGry = true;
-        }
+    if(
+    box1=="X" && box2=="X" && box3=="X" ||
+    box4=="X" && box5=="X" && box6=="X" ||
+    box7=="X" && box8=="X" && box9=="X" ||
+    box1=="X" && box4=="X" && box7=="X" ||
+    box2=="X" && box5=="X" && box8=="X" ||
+    box3=="X" && box6=="X" && box9=="X" ||
+    box1=="X" && box5=="X" && box9=="X" ||
+    box3=="X" && box5=="X" && box7=="X" ||
+    box1=="O" && box2=="O" && box3=="O" ||
+    box4=="O" && box5=="O" && box6=="O" ||
+    box7=="O" && box8=="O" && box9=="O" ||
+    box1=="O" && box4=="O" && box7=="O" ||
+    box2=="O" && box5=="O" && box8=="O" ||
+    box3=="O" && box6=="O" && box9=="O" ||
+    box1=="O" && box5=="O" && box9=="O" ||
+    box3=="O" && box5=="O" && box7=="O"
+){
+    $('#wynikX').text(wynikX);
+    $('#wynikO').text(wynikO);
 
+    koniecGry = true;
+}else if(licznik == 9){
+    $('#remis').text(remis);
+}
+
+    });
+
+    $('#nowaRunda').click(function(){
+    $('#1, #2, #3, #4, #5, #6, #7, #8, #9').text('');
+    $('#1, #2, #3, #4, #5, #6, #7, #8, #9').removeClass('wygrana');
+    licznik = 0;
+    koniecGry = false;
+    $('#nazwaGracza').text("Ruch gracza " + $('#graczX').val());
     });
 
 });
@@ -184,6 +215,9 @@
                 <div class="col-4" id="8"></div>
                 <div class="col-4" id="9"></div>
             </div>
+        </div>
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button style="display: none;" id="nowaRunda" class="btn btn-primary" type="button">Nowa runda</button>
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
