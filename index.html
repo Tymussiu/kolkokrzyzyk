@@ -15,6 +15,7 @@
         let graczX = $('#graczX').val();
         let graczO = $('#graczO').val();
 
+
         if(graczX === '' || graczO === ''){
             alert('Wpisz imiona lub ksywki graczy');
         } else {
@@ -22,9 +23,17 @@
             $('.container').show();
             $('#nazwaGracza').show();
             $('#nowaRunda').show();
+            $('#resetuj').show();
         }
 
-        $('#nazwaGracza').text("Ruch gracza " + $('#graczX').val());
+        if(aktualnyGracz === 'X'){
+            $('#nazwaGracza').text("Ruch gracza " + $('#graczX').val());
+        } else {
+            $('#nazwaGracza').text("Ruch gracza " + $('#graczO').val());
+        }
+
+        $('#wynikXnapis').text("Wynik gracza " + $('#graczX').val());
+        $('#wynikOnapis').text("Wynik gracza " + $('#graczO').val());
     });
 
     let licznik = 0;
@@ -32,6 +41,8 @@
     let wynikO = 0;
     let remis = 0;
     let koniecGry = false;
+    let zaczynaX = true;
+    let aktualnyGracz = 'X';
 
     $('#wynikX').text(wynikX);
     $('#wynikO').text(wynikO);
@@ -44,15 +55,18 @@
 
         licznik++;
 
-        if(licznik % 2 === 1){
+        if(aktualnyGracz === 'X'){
             $(this).addClass('krzyzyk');
             $(this).text('X');
+            aktualnyGracz = 'O';
             $('#nazwaGracza').text("Ruch gracza " + $('#graczO').val());
-        } else {
+
+        }else {
             $(this).addClass('kolko');
             $(this).text('O');
+            aktualnyGracz = 'X';
             $('#nazwaGracza').text("Ruch gracza " + $('#graczX').val());
-        }
+}
 
         let box1 = $('#1').text();
         let box2 = $('#2').text();
@@ -67,6 +81,7 @@
         if(box1=="X" && box2=="X" && box3=="X"){
             $('#1, #2, #3').addClass('wygrana');
             wynikX++;
+            
         }
         else if(box4=="X" && box5=="X" && box6=="X"){
             $('#4, #5, #6').addClass('wygrana');
@@ -165,13 +180,49 @@
     $('#nowaRunda').click(function(){
     $('#1, #2, #3, #4, #5, #6, #7, #8, #9').text('');
     $('#1, #2, #3, #4, #5, #6, #7, #8, #9').removeClass('wygrana');
-    $('#1, #2, #3, #4, #5, #6, #7, #8, #9').removeClass('krzyzyk');
     $('#1, #2, #3, #4, #5, #6, #7, #8, #9').removeClass('kolko');
+    $('#1, #2, #3, #4, #5, #6, #7, #8, #9').removeClass('krzyzyk');
 
     licznik = 0;
     koniecGry = false;
-    $('#nazwaGracza').text("Ruch gracza " + $('#graczX').val());
-    });
+
+    if(zaczynaX == true){
+    aktualnyGracz = 'X';
+    } else {
+    aktualnyGracz = 'O';
+    }
+
+
+    if(aktualnyGracz === 'X'){
+        $('#nazwaGracza').text("Ruch gracza " + $('#graczX').val());
+    } else {
+        $('#nazwaGracza').text("Ruch gracza " + $('#graczO').val());
+    }
+
+});
+    $('#resetuj').click(function(){
+    $('#1, #2, #3, #4, #5, #6, #7, #8, #9').text('');
+    $('#1, #2, #3, #4, #5, #6, #7, #8, #9').removeClass('wygrana');
+    $('#1, #2, #3, #4, #5, #6, #7, #8, #9').removeClass('krzyzyk');
+    $('#1, #2, #3, #4, #5, #6, #7, #8, #9').removeClass('kolko');
+    $('.gracze').show();
+    $('.container').hide();
+    $('#nazwaGracza').hide();
+    $('#nowaRunda').hide();
+    $('#resetuj').hide();
+
+
+    licznik = 0;
+    koniecGry = false;
+
+    wynikX = 0;
+    wynikO = 0;
+    remis = 0;
+    $('#wynikX').text(wynikX);
+    $('#wynikO').text(wynikO);
+    $('#remis').text(remis);
+})
+
 
 });
 
@@ -185,7 +236,7 @@
         <div class="gracze text-center">
             <input type="text" id="graczX" placeholder="Gracz X"><br>
             <input type="text" id="graczO" placeholder="Gracz O"><br><br>
-            <button type="button" class="btn btn-outline-primary" id="start">Start</button>
+            <button type="button" class="btn btn-outline-warning" id="start">Start</button>
         </div>
         <div class="container">
             <div class="row text-center">
@@ -221,8 +272,11 @@
                 <div class="col-4" id="9"></div>
             </div>
         </div>
-        <div class="d-grid gap-2 col-6 mx-auto">
-            <button style="display: none;" id="nowaRunda" class="btn btn-primary" type="button">Nowa runda</button>
+        
+
+        <div class="d-grid gap-2 d-md-block text-center" id="przyciski">
+            <button id="nowaRunda" class="btn btn-warning" style="display: none;" type="button">Nowa runda</button>
+            <button id="resetuj" class="btn btn-warning" style="display: none;" type="button">Resetuj</button>
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
